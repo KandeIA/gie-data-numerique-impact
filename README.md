@@ -1,6 +1,6 @@
-# GIE Data & Numérique Impact
+# Data & Numérique Impact
 
-Site vitrine du GIE Data & Numérique Impact (Dakar, Sénégal) : collecte numérique, tableaux de bord, analyse de données, automatisation, IA appliquée et sites web.
+Site vitrine de Data & Numérique Impact (Dakar, Sénégal) : collecte numérique, tableaux de bord, analyse de données, automatisation, IA appliquée et sites web.
 
 Site en ligne : https://kandeia.github.io/gie-data-numerique-impact/
 
