@@ -137,7 +137,9 @@ section{padding:92px 0}
 .member{text-align:center;padding:34px 26px}
 .avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font:700 26px Sora,sans-serif;color:#fff;background:linear-gradient(135deg,var(--navy),var(--teal))}
 .member:nth-child(2) .avatar{background:linear-gradient(135deg,var(--slate),var(--orange))}
-.member:nth-child(3) .avatar{background:linear-gradient(135deg,var(--teal-d),var(--navy))}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%}
+.avatar.ph{width:112px;height:112px;padding:3px}
+.team{grid-template-columns:repeat(2,minmax(0,400px));justify-content:center}
 .member h3{font-size:19px}
 .role{color:var(--teal-d);font-weight:600;font-size:15px;margin:4px 0 12px}
 .member p{font-size:15.5px;color:var(--muted)}
@@ -176,7 +178,7 @@ footer a{color:#DCE3F2}
 }
 @media (max-width:620px){
  section{padding:68px 0}
- .g3,.g4,.g5,.row{grid-template-columns:1fr}
+ .g3,.g4,.g5,.row,.team{grid-template-columns:1fr}
  .band{flex-direction:column;align-items:flex-start}
  .hero .wrap{padding-top:60px;padding-bottom:70px}
 }
@@ -425,24 +427,19 @@ footer a{color:#DCE3F2}
    <h2>L'équipe fondatrice</h2>
    <p>Une équipe pluridisciplinaire basée à Dakar, qui intervient aussi dans les régions.</p>
   </div>
-  <div class="grid g3">
+  <div class="grid team">
    <div class="card member">
-    <div class="avatar" aria-hidden="true">OK</div>
+    <div class="avatar ph"><img src="https://kandeia.github.io/oumar.kande/Image.jpg" alt="Photo d'Oumar Kandé" width="106" height="106" loading="lazy"></div>
     <h3>Oumar Kandé</h3>
-    <p class="role">Data, IA &amp; systèmes de collecte</p>
-    <p>Data analyst spécialisé en collecte, contrôle qualité et analyse de données, orienté suivi-évaluation. Master 2 Sciences des données et IA.</p>
+    <p class="role">Data Analyst &amp; Expert IA</p>
+    <p>Collecte, contrôle qualité et analyse de données, tableaux de bord et automatisation par l'IA, au service du pilotage et du suivi-évaluation des programmes.</p>
     <div class="links"><a href="https://kandeia.github.io/oumar.kande/">Portfolio</a><a href="https://github.com/KandeIA">GitHub</a></div>
    </div>
    <div class="card member">
     <div class="avatar" aria-hidden="true">JB</div>
     <h3>Janoune Balde</h3>
-    <p class="role">Gestion de projet</p>
-    <p>Responsable du projet de numérisation des registres de santé dans la région de Kolda.</p>
-   </div>
-   <div class="card member">
-    <div class="avatar" aria-hidden="true">FC</div>
-    <h3>Fama Camara</h3>
-    <p class="role">Membre de l'équipe fondatrice</p>
+    <p class="role">Data Analyst &amp; Gestion de projet</p>
+    <p>Analyse de données et pilotage de projets de digitalisation, du cadrage au déploiement. Responsable du projet de numérisation des registres de santé dans la région de Kolda.</p>
    </div>
   </div>
  </div>
