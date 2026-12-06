@@ -183,6 +183,12 @@ footer a{color:#DCE3F2}
  .hero .wrap{padding-top:60px;padding-bottom:70px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fstatus{font-size:14.5px;margin:0}
+.fstatus:empty{display:none}
+.fstatus.ok{color:var(--teal-d);font-weight:600}
+.fstatus.err{color:#B42318}
+.fstatus.err a{color:inherit}
 </style>
 </head>
 <body>
@@ -474,8 +480,10 @@ footer a{color:#DCE3F2}
     </label>
    </div>
    <label>Votre besoin<textarea name="message" required placeholder="Contexte, objectifs, délais souhaités..."></textarea></label>
-   <button class="btn btn-o" type="submit" style="justify-self:start">Préparer l'e-mail</button>
-   <p class="fnote">Ce formulaire ouvre votre messagerie avec votre demande pré-remplie : aucune donnée n'est enregistrée sur ce site.</p>
+   <button class="btn btn-o" type="submit" style="justify-self:start">Envoyer la demande</button>
+   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <p id="fstatus" class="fstatus" role="status" aria-live="polite"></p>
+   <p class="fnote">Votre demande nous est transmise par e-mail via le service FormSubmit. Elle sert uniquement à vous répondre et n'est pas enregistrée sur ce site.</p>
   </form>
  </div>
 </section>
@@ -495,12 +503,36 @@ footer a{color:#DCE3F2}
  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
  document.getElementById('yr').textContent=new Date().getFullYear();
  var f=document.getElementById('cform');
+ var st = document.getElementById('fstatus'), fb = f.querySelector('button[type="submit"]');
  f.addEventListener('submit',function(e){
   e.preventDefault();
-  var d=new FormData(f);
-  var sujet='Demande : '+d.get('besoin')+' - '+(d.get('organisation')||d.get('nom'));
-  var corps='Nom : '+d.get('nom')+'\nOrganisation : '+(d.get('organisation')||'-')+'\nE-mail : '+d.get('email')+'\nBesoin : '+d.get('besoin')+'\n\n'+d.get('message');
-  window.location.href='mailto:datanum.impact@gmail.com?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);
+  var d = new FormData(f);
+  if (d.get('_honey')) return;
+  var data = {
+   _subject: 'Demande : '+d.get('besoin')+' - '+(d.get('organisation')||d.get('nom')),
+   _template: 'table',
+   _replyto: d.get('email'),
+   'Nom': d.get('nom'),
+   'Organisation': d.get('organisation')||'-',
+   'E-mail': d.get('email'),
+   'Besoin': d.get('besoin'),
+   'Message': d.get('message')
+  };
+  fb.disabled = true; fb.textContent = 'Envoi en cours…';
+  st.className = 'fstatus'; st.textContent = '';
+  fetch('https://formsubmit.co/ajax/datanum.impact@gmail.com', {
+   method: 'POST',
+   headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+   body: JSON.stringify(data)
+  }).then(function(r){ return r.json(); }).then(function(res){
+   if (String(res.success) !== 'true') throw new Error(res.message);
+   st.className = 'fstatus ok';
+   st.textContent = 'Merci ! Votre demande a bien été envoyée. Nous vous répondrons rapidement.';
+   f.reset();
+  }).catch(function(){
+   st.className = 'fstatus err';
+   st.innerHTML = 'L’envoi a échoué. Écrivez-nous directement à <a href="mailto:datanum.impact@gmail.com">datanum.impact@gmail.com</a>.';
+  }).then(function(){ fb.disabled = false; fb.textContent = 'Envoyer la demande'; });
  });
 })();
 </script>
