@@ -13,4 +13,4 @@ Site en ligne : https://kandeia.github.io/gie-data-numerique-impact/
 3. GitHub Pages republie le site automatiquement en une à deux minutes.
 
 ## Contact
-giedatanumerique@gmail.com · +221 71 188 32 63 · Liberté 6, Dakar
+datanum.impact@gmail.com · +221 71 188 32 63 · Liberté 6, Dakar
